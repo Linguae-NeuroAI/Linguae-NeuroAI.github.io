@@ -282,7 +282,7 @@
         <h1>${isBrain ? "AI for the brain" : "The brain for AI"}</h1>
         <p>${isBrain
           ? "We study language processing across a wide range of resolutions, from large neuronal populations down to single neurons. Choose a recording method on the cortex to see the projects that use it."
-          : "We take language models apart to find their mechanisms, test them where human language is hardest, and build architectures that carry the constraints of the brain. Choose a part of the network to see the work behind it."}</p>
+          : "We use interpretability methods to study how linguistic structure is represented and processed in neural language models, test where models and humans diverge, and develop brain-inspired architectures. Choose a part of the network to see the related work."}</p>
       </section>
       <section class="stage">
         ${isBrain ? brainDiagram(sub) : modelDiagram(sub)}
