@@ -1,5 +1,5 @@
 /* Rendering and routing. Views are chosen by the URL hash:
-   #home, #brain, #brain-<method>, #models, #models-<theme>, #publications, #team */
+   #home, #brain, #brain-<method>, #models, #models-<theme>, #publications, #positions, #team */
 (function () {
   const D = window.SITE, FIG = window.SCHEMATICS, main = document.getElementById("main");
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
@@ -352,7 +352,32 @@
       <section class="join">
         <h2>Join us</h2>
         <p>We welcome students and researchers from neuroscience, linguistics, computer science and physics who want to work between brains and models. Master's internships, PhD projects and postdoctoral positions open regularly.</p>
-        <p style="margin:0"><a href="https://yairlak.github.io/sections/contact.html">Get in touch</a></p>
+        <p style="margin:0"><a href="#positions">See the open positions</a></p>
+      </section>
+    </div>`;
+  };
+
+  const positions = () => {
+    const ps = D.positions.filter(x => !x.draft);
+    const card = x => `
+      <article class="pos" id="${x.id}">
+        <h2>${esc(x.title)}</h2>
+        <p class="sum">${esc(x.summary)}</p>
+        <dl>${x.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+        <details><summary>Read the full call</summary><div class="call">${x.body}</div></details>
+        <p class="acts"><a class="btn" href="${x.apply}">Apply by email</a>${x.pdf ? ` <a href="${x.pdf}" download>Download the call (PDF)</a>` : ""}</p>
+      </article>`;
+    const kinds = [...new Set(ps.map(x => x.kind))];
+    return `
+    <div class="wrap pos-view">
+      <section class="page-head"><h1>Open positions</h1>
+        <p>We are looking for people from neuroscience, linguistics, computer science and physics who want to work between brains and models. All positions are at the LSCP, Department of Cognitive Studies, ENS-PSL, in central Paris.</p></section>
+      ${kinds.map(k => `<div class="section-head"><h2>${k === "Postdoc" ? "Postdoctoral positions" : k + "s"}</h2></div>
+      <div class="positions">${ps.filter(x => x.kind === k).map(card).join("")}</div>`).join("")}
+      <section class="join">
+        <h2>Not listed here?</h2>
+        <p>We are always happy to hear from motivated students and researchers, including for PhD projects and for internships on other topics.</p>
+        <p style="margin:0"><a href="mailto:yair.lakretz@gmail.com">Write to Yair Lakretz</a></p>
       </section>
     </div>`;
   };
@@ -362,10 +387,10 @@
   const render = () => {
     const h = (location.hash || "#home").slice(1), i = h.indexOf("-");
     let view = i < 0 ? h : h.slice(0, i), sub = i < 0 ? "" : h.slice(i + 1);
-    if (!["home", "brain", "models", "publications", "team"].includes(view)) { view = "home"; sub = ""; }
-    main.innerHTML = view === "home" ? home() : view === "team" ? team() : view === "publications" ? publications(sub) : direction(view, sub);
+    if (!["home", "brain", "models", "publications", "positions", "team"].includes(view)) { view = "home"; sub = ""; }
+    main.innerHTML = view === "home" ? home() : view === "team" ? team() : view === "publications" ? publications(sub) : view === "positions" ? positions() : direction(view, sub);
     document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("on", a.dataset.nav === view));
-    document.title = { home: "Linguae-NeuroAI, ENS Paris", brain: "AI for the brain | Linguae-NeuroAI", models: "The brain for AI | Linguae-NeuroAI", publications: "Publications | Linguae-NeuroAI", team: "Team | Linguae-NeuroAI" }[view];
+    document.title = { home: "Linguae-NeuroAI, ENS Paris", brain: "AI for the brain | Linguae-NeuroAI", models: "The brain for AI | Linguae-NeuroAI", publications: "Publications | Linguae-NeuroAI", positions: "Open positions | Linguae-NeuroAI", team: "Team | Linguae-NeuroAI" }[view];
     if (last === view && sub) { const l = document.getElementById("list"); if (l) l.scrollIntoView({ block: "start" }); }
     else if (last !== null) window.scrollTo(0, 0);
     last = view;

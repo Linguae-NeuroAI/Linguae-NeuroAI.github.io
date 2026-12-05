@@ -253,6 +253,90 @@ window.SITE = {
   },
 
   /* Add team members here: { name, role, topic, photo, url } */
+  /* Open positions. `body` is trusted HTML written here. Set draft: true to hide one. */
+  positions: [
+    {
+      id: "postdoc-cogplausai",
+      kind: "Postdoc",
+      title: "Postdoctoral position: cognitively plausible working memory in language models",
+      summary: "Do language models with human-like working memory better explain how humans process language, in behavior and in the brain? A CRCNS US-French project with Tal Linzen's group at NYU (French side: ANR CogPlausAI).",
+      facts: [["Start", "1 May 2027 (flexible)"], ["Duration", "18 months, possible 6-month extension"], ["Salary", "From about 3,000 € gross per month"], ["Deadline", "31 January 2027"]],
+      pdf: "assets/positions/Postdoc_call_CogPlausAI_CRCNS.pdf",
+      apply: "mailto:yair.lakretz@gmail.com?subject=Postdoc%20CogPlausAI",
+      body: `
+        <p>We are recruiting a postdoctoral researcher for a US-French CRCNS project between the Linguae-NeuroAI team at ENS-PSL and Tal Linzen's group at NYU. The postdoc will help develop and study language models with human-like working memory and test them against human behavioral and neural data, working closely with PhD and master's students.</p>
+        <h4>The project</h4>
+        <p>Large language models process language remarkably well, but their working memory is vastly larger than ours: humans hold a handful of items, transformers retrieve thousands of words verbatim. This gap limits their value as models of the brain. The project develops language models with human-like working-memory constraints and tests them against human behavior and brain activity, in three directions:</p>
+        <ul>
+          <li><b>Models.</b> Build language models with human-like working-memory constraints that still scale to natural corpora.</li>
+          <li><b>Behavior and acquisition.</b> Compare the models with human behavior and with children's language acquisition.</li>
+          <li><b>Brain.</b> Test whether the models predict human brain activity better than standard LLMs, using fMRI, MEG and intracranial (sEEG) recordings.</li>
+        </ul>
+        <h4>Your role</h4>
+        <ul>
+          <li>Help develop language models with human-like working-memory constraints and train them on natural corpora.</li>
+          <li>Benchmark these models against human behavior: agreement attraction, limits on nested dependencies, memory recall and reading times.</li>
+          <li>Test whether a memory bottleneck makes learning more human-like, by comparing the models' learning trajectories and data efficiency with children's language acquisition.</li>
+          <li>Identify, with mechanistic interpretability, the mechanisms the models develop, and test the hypothesis that limited memory forces structure-sensitive compression.</li>
+          <li>Co-supervise PhD and master's students, and collaborate closely with Tal Linzen's group at NYU. The position is based in Paris, with a short research visit to NYU.</li>
+        </ul>
+        <h4>Your profile</h4>
+        <p>Required: a PhD in machine learning, computational linguistics, computational neuroscience, cognitive science or a related field, obtained before the start date; hands-on experience with neural language models in PyTorch; strong Python and experience with GPU clusters; a publication record showing you can lead a project from design to paper; good English (French is not required).</p>
+        <p>A plus: mechanistic interpretability; psycholinguistics or syntax, in particular sentence processing and working memory; human neural data (fMRI, MEG, intracranial) and model-brain alignment.</p>
+        <h4>Environment</h4>
+        <p>The models are tested against fMRI data collected with Christophe Pallier's team at NeuroSpin and intracranial recordings from Nitin Tandon's team at UTHealth Houston. The project brings together four PIs and several postdocs and PhD students across Paris and New York, with weekly video meetings, a shared codebase and a yearly in-person meeting. It funds computing, conference travel and the research visit to NYU.</p>
+        <h4>How to apply</h4>
+        <p>Send a single PDF to <a href="mailto:yair.lakretz@gmail.com?subject=Postdoc%20CogPlausAI">yair.lakretz@gmail.com</a> with the subject line "Postdoc CogPlausAI", containing a CV with a list of publications, a one-page cover letter, the names and contact details of two referees, and two representative papers or preprints (links are fine). Applications are reviewed as they arrive; shortlisted candidates will be invited to a video interview. Informal inquiries are welcome.</p>`
+    },
+    {
+      id: "m2-decoding",
+      kind: "Master's internship",
+      title: "Decoding natural language from the human brain",
+      summary: "Decode language and linguistic features from multi-resolution intracranial recordings, from single neurons to large neuronal populations, with deep learning.",
+      facts: [["Level", "M2"], ["Duration", "6 months"]],
+      apply: "mailto:yair.lakretz@gmail.com?subject=M2%20internship%3A%20Decoding%20natural%20language",
+      body: `
+        <h4>The scientific question</h4>
+        <p>How does the brain's language network encode natural language? The project asks how its core regions represent abstract, language-independent meaning and structure, and explores neural coding across resolutions, from single-cell activity up to large neuronal populations.</p>
+        <h4>The methods</h4>
+        <p>Intracranial data recorded from electrodes implanted in the brains of human patients, at multiple resolutions: single-neuron spiking activity and broadband-gamma activity from microwires, and signals from macro contacts across brain regions such as the left fusiform gyrus and the superior temporal gyrus.</p>
+        <h4>Responsibilities</h4>
+        <p>Design, implement, test and deploy machine-learning models (Python, PyTorch) that decode brain signals into language and linguistic features, and process large datasets on GPU clusters to train and fine-tune them.</p>`
+    },
+    {
+      id: "m2-single-word",
+      kind: "Master's internship",
+      title: "Neural pathways and mechanisms of single-word processing in the human brain and AI models",
+      summary: "Map the brain pathways for repeating, reading, writing and copying single words with fMRI and intracranial recordings, and test predictions from deep neural models of the four tasks.",
+      facts: [["Level", "M2"], ["Duration", "6 months, full time"]],
+      apply: "mailto:yair.lakretz@gmail.com?subject=M2%20internship%3A%20Single-word%20processing",
+      body: `
+        <h4>Background</h4>
+        <p>We can hear the word "apple" and repeat it or write it down, or see it written and read it aloud or copy it. These four tasks (repetition, reading, dictation and copying) require different computations at early stages but share others at higher, amodal levels. Neuropsychology has described these processing stages in detail from patients with focal lesions, but neuroimaging studies usually target one component in one modality, and computational work usually models a single task with symbolic models rather than modern deep neural networks.</p>
+        <h4>The project</h4>
+        <p>We will develop a new experimental design to study the neural basis of the four tasks jointly, combining fMRI, to map large-scale networks, with intracranial recordings, to capture fast neural dynamics and fine-grained behavior such as writing kinematics on a digital tablet. Adapting the paradigms to clinical settings, such as awake brain surgery, will allow us to map causal circuits. You will work closely with students who develop deep neural models of the four tasks; predictions from the models will be tested against the fMRI and intracranial data.</p>
+        <p>The goal is a global map of single-word processing pathways in the brain that separates modality-specific from amodal processing, testing whether each component of the unified single-word processing model (Dotan et al., 2015) maps onto dedicated brain regions.</p>
+        <h4>Responsibilities and requirements</h4>
+        <p>Run pilots, collect fMRI and intracranial data, and analyze the neural data. Strong Python programming and familiarity with data structures and statistical analyses are required; experience with fMRI is an advantage.</p>`
+    },
+    {
+      id: "m2-agreement",
+      draft: true,
+      kind: "Master's internship",
+      title: "Long-range agreement in language models and in the human brain",
+      summary: "Find the mechanisms that carry subject-verb agreement across long distances in neural language models, and test whether the brain shows the same division of labor, with intracranial and fMRI data.",
+      facts: [["Level", "M2"], ["Duration", "6 months"]],
+      apply: "mailto:yair.lakretz@gmail.com?subject=M2%20internship%3A%20Long-range%20agreement",
+      body: `
+        <h4>The scientific question</h4>
+        <p>To produce "The author of the books <i>is</i> here", a speaker must carry the number of the subject across intervening words, some of which carry a different number. How do neural language models and the human brain keep track of such long-range dependencies, and do they do it the same way? In language models, we found two dissociable mechanisms, one for short-range and one for long-range agreement, whose interaction explains both successes and failures on nested constructions.</p>
+        <h4>The project</h4>
+        <p>The internship has a model side and a brain side. On the model side, you will use mechanistic interpretability (activation patching, attribution patching, probing) to identify the agreement mechanisms in open language models such as Gemma, across constructions that vary dependency length and the number of intervening nouns, and across languages. On the brain side, you will test the models' predictions against data collected in the team: intracranial recordings from a sentence-repetition task with short- and long-range agreement violations, and an fMRI experiment that varies dependency length while holding lexical content constant.</p>
+        <h4>Requirements</h4>
+        <p>Strong programming skills in Python and experience with PyTorch. Background in linguistics or psycholinguistics, interpretability, or neural data analysis is an advantage.</p>`
+    }
+  ],
+
   team: {
     lead: {
       name: "Yair Lakretz",

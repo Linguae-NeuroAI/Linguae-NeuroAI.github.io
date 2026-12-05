@@ -174,3 +174,23 @@ a:hover .hit, a:focus-visible .hit { opacity: 1; }
   .flow { animation: none; }
   html { scroll-behavior: auto; }
 }
+
+/* open positions */
+.positions { display: flex; flex-direction: column; gap: 16px; padding-bottom: 8px; }
+.pos { background: var(--card); border: 1.5px solid var(--line); border-radius: 20px; padding: 28px; }
+.pos .kind { font: 600 .95rem var(--display); color: var(--loop); margin-bottom: 6px; }
+.pos h2 { font-size: clamp(1.35rem, 2.4vw, 1.75rem); margin-bottom: 12px; }
+.pos .sum { font-size: 1.05rem; }
+.pos dl { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 4px 0 18px; }
+.pos dt { font: 600 .82rem var(--display); color: var(--soft); }
+.pos dd { margin: 0; font: 500 .98rem var(--display); }
+.pos details { border-top: 1px solid var(--line); padding-top: 12px; }
+.pos summary { font: 600 1rem var(--display); cursor: pointer; }
+.pos .call { padding-top: 8px; }
+.pos .call h4 { font: 600 1.05rem var(--display); margin: 18px 0 6px; }
+.pos .call ul { max-width: 68ch; padding-left: 1.2em; }
+.pos .call li { margin-bottom: 6px; }
+.pos .acts { margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 18px; align-items: center; font: 600 .98rem var(--display); }
+.btn { display: inline-block; padding: 9px 18px; border-radius: 999px; background: var(--ink); color: #fff; text-decoration: none; }
+.btn:hover { background: var(--loop); }
+@media (max-width: 640px) { .pos { padding: 20px; } }
