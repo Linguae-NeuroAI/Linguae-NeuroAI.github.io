@@ -261,7 +261,7 @@ window.SITE = {
       title: "Postdoctoral position: cognitively plausible working memory in language models",
       summary: "Do language models with human-like working memory better explain how humans process language, in behavior and in the brain? A CRCNS US-French project with Tal Linzen's group at NYU (French side: ANR CogPlausAI).",
       facts: [["Start", "1 May 2027 (flexible)"], ["Duration", "18 months, possible 6-month extension"], ["Salary", "From about 3,000 € gross per month"], ["Deadline", "31 January 2027"]],
-      pdf: "assets/positions/Postdoc_call_CogPlausAI_CRCNS.pdf",
+      pdf: "assets/positions/Postdoc_Lakretz-ENS_Linzen-NYU_Working-Memory-LMs_2027.pdf",
       apply: "mailto:yair.lakretz@gmail.com?subject=Postdoc%20CogPlausAI",
       body: `
         <p>We are recruiting a postdoctoral researcher for a US-French CRCNS project between the Linguae-NeuroAI team at ENS-PSL and Tal Linzen's group at NYU. The postdoc will help develop and study language models with human-like working memory and test them against human behavioral and neural data, working closely with PhD and master's students.</p>

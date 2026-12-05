@@ -351,7 +351,7 @@
       <ul class="people-list">${D.collab.researchers.map(r => `<li><b>${esc(r.name)}</b><br><span>${esc(r.where)}</span></li>`).join("")}</ul>
       <section class="join">
         <h2>Join us</h2>
-        <p>We welcome students and researchers from neuroscience, linguistics, computer science and physics who want to work between brains and models. Master's internships, PhD projects and postdoctoral positions open regularly.</p>
+        <p>We welcome students and researchers from neuroscience, linguistics, computer science and physics who want to work between brains and models. Master's internships and postdoctoral positions open regularly.</p>
         <p style="margin:0"><a href="#positions">See the open positions</a></p>
       </section>
     </div>`;
@@ -376,7 +376,7 @@
       <div class="positions">${ps.filter(x => x.kind === k).map(card).join("")}</div>`).join("")}
       <section class="join">
         <h2>Not listed here?</h2>
-        <p>We are always happy to hear from motivated students and researchers, including for PhD projects and for internships on other topics.</p>
+        <p>We are always happy to hear from motivated students and researchers who are interested in an internship or postdoctoral work on other topics.</p>
         <p style="margin:0"><a href="mailto:yair.lakretz@gmail.com">Write to Yair Lakretz</a></p>
       </section>
     </div>`;
