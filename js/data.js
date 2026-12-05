@@ -321,7 +321,6 @@ window.SITE = {
     },
     {
       id: "m2-agreement",
-      draft: true,
       kind: "Master's internship",
       title: "Long-range agreement in language models and in the human brain",
       summary: "Find the mechanisms that carry subject-verb agreement across long distances in neural language models, and test whether the brain shows the same division of labor, with intracranial and fMRI data.",
