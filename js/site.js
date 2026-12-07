@@ -323,7 +323,7 @@
         ${m.photo ? `<img class="portrait" src="${m.photo}" alt="Portrait of ${esc(m.name)}" width="200" height="200">` : `<div class="portrait" aria-hidden="true">${esc(initialsOf(m.name))}</div>`}
         <div><h2>${m.url ? `<a href="${m.url}">${esc(m.name)}</a>` : esc(m.name)}</h2>
           <p class="role">${esc(m.role || defRole)}${m.co ? `, co-supervised with ${esc(m.co)}` : ""}</p>
-          ${m.text ? `<p>${esc(m.text)}</p>` : m.topic ? `<p>${esc(m.topic)}</p>` : ""}</div>
+          ${m.text ? m.text.split("\n").map(t => `<p>${esc(t)}</p>`).join("") : m.topic ? `<p>${esc(m.topic)}</p>` : ""}</div>
       </section>`).join("")}</div>`;
   };
 
