@@ -33,6 +33,10 @@ Plain HTML, CSS and JavaScript. No build step, no dependencies.
 - **Add a paper**: add an entry to `papers` in `js/data.js`. `side`, `methods` and `themes`
   decide where it appears. Add `featured: true` plus `finding` and `figure` for a full card.
 - **Add a team member**: add `{ name, role, topic, url }` to `team.members`.
+- **Add or edit an open position**: edit `positions` in `js/data.js`. Give it a `figure`
+  (`image` in `assets/positions/`, `alt`, `caption`) to show a figure on the card. Then run
+  `node tools/build-positions.js`, which rewrites `positions/<id>.html`: one static page per
+  call, whose link shows the title, summary and figure when pasted in Discord or Slack.
 - **Add a recording method or theme**: add it to `methods` / `themes`, then add a matching
   clickable element in `brainDiagram` / `modelDiagram` in `js/site.js`.
 

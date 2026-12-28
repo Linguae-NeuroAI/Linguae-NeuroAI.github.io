@@ -364,8 +364,9 @@
         <h2>${esc(x.title)}</h2>
         <p class="sum">${esc(x.summary)}</p>
         <dl>${x.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+        ${x.figure ? `<figure class="pos-fig"><img src="${x.figure.image}" alt="${esc(x.figure.alt || "")}" loading="lazy"><figcaption>${x.figure.caption}</figcaption></figure>` : ""}
         <details><summary>Read the full call</summary><div class="call">${x.body}</div></details>
-        <p class="acts"><a class="btn" href="${x.apply}">Apply by email</a>${x.pdf ? ` <a href="${x.pdf}" download>Download the call (PDF)</a>` : ""}</p>
+        <p class="acts"><a class="btn" href="${x.apply}">Apply by email</a>${x.pdf ? ` <a href="${x.pdf}" download>Download the call (PDF)</a>` : ""}${x.figure ? ` <a href="positions/${x.id}.html">Page to share</a>` : ""}</p>
       </article>`;
     const kinds = [...new Set(ps.map(x => x.kind))];
     return `
@@ -392,6 +393,7 @@
     document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("on", a.dataset.nav === view));
     document.title = { home: "Linguae-NeuroAI, ENS Paris", brain: "AI for the brain | Linguae-NeuroAI", models: "The brain for AI | Linguae-NeuroAI", publications: "Publications | Linguae-NeuroAI", positions: "Open positions | Linguae-NeuroAI", team: "Team | Linguae-NeuroAI" }[view];
     if (last === view && sub) { const l = document.getElementById("list"); if (l) l.scrollIntoView({ block: "start" }); }
+    else if (view === "positions" && sub && document.getElementById(sub)) document.getElementById(sub).scrollIntoView({ block: "start" });
     else if (last !== null) window.scrollTo(0, 0);
     last = view;
   };

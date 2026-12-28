@@ -295,13 +295,20 @@ window.SITE = {
       summary: "Decode language and linguistic features from multi-resolution intracranial recordings, from single neurons to large neuronal populations, with deep learning.",
       facts: [["Level", "M2"], ["Duration", "6 months"]],
       apply: "mailto:yair.lakretz@gmail.com?subject=M2%20internship%3A%20Decoding%20natural%20language",
+      figure: { image: "assets/positions/m2-decoding.jpg",
+        alt: "Glass-brain maps of intracranial recording sites, coloured by how well each site separates speech from other sounds.",
+        caption: "<b>Where Speech Can Be Read Out of the Brain.</b> Each dot is an intracranial recording site in one patient watching a movie, coloured by how well its high-gamma activity alone separates speech from other sounds (AUC; 0.5 is chance). Top: the start of speech against the start of another sound. Bottom: ongoing speech against a steady non-speech sound. The informative sites cluster in the temporal cortex of both hemispheres." },
       body: `
         <h4>The scientific question</h4>
         <p>How does the brain's language network encode natural language? The project asks how its core regions represent abstract, language-independent meaning and structure, and explores neural coding across resolutions, from single-cell activity up to large neuronal populations.</p>
         <h4>The methods</h4>
         <p>Intracranial data recorded from electrodes implanted in the brains of human patients, at multiple resolutions: single-neuron spiking activity and broadband-gamma activity from microwires, and signals from macro contacts across brain regions such as the left fusiform gyrus and the superior temporal gyrus.</p>
         <h4>Responsibilities</h4>
-        <p>Design, implement, test and deploy machine-learning models (Python, PyTorch) that decode brain signals into language and linguistic features, and process large datasets on GPU clusters to train and fine-tune them.</p>`
+        <p>Design, implement, test and deploy machine-learning models (Python, PyTorch) that decode brain signals into language and linguistic features, and process large datasets on GPU clusters to train and fine-tune them.</p>
+        <h4>Where the team is now</h4>
+        <p>Current work decodes speech from patients watching a movie: first detecting when speech occurs, then decoding phonemes and words, with language models to correct the output. Because our recordings include single neurons, we can compare decoding from high-gamma activity, from single-cell activity, and from both.</p>
+        <h4>Requirements</h4>
+        <p>Strong programming skills in Python and experience with PyTorch and machine learning. Experience with neural signals or speech processing is an advantage.</p>`
     },
     {
       id: "m2-single-word",
@@ -310,6 +317,9 @@ window.SITE = {
       summary: "Map the brain pathways for repeating, reading, writing and copying single words with fMRI and intracranial recordings, and test predictions from deep neural models of the four tasks.",
       facts: [["Level", "M2"], ["Duration", "6 months, full time"]],
       apply: "mailto:yair.lakretz@gmail.com?subject=M2%20internship%3A%20Single-word%20processing",
+      figure: { image: "assets/positions/m2-single-word.jpg",
+        alt: "Location of one intracranial electrode and its high-gamma response to written words and pseudowords.",
+        caption: "<b>One Recording Site Tells Words From Pseudowords.</b> High-gamma activity at one intracranial site in the right mid-fusiform gyrus (red dot) while a patient reads single items in the single-word processing protocol. Middle: single trials, sorted into pseudowords and real words. Bottom: median response over time (s). Between about 0.3 and 0.6 s, pseudowords evoke a larger response than real words." },
       body: `
         <h4>Background</h4>
         <p>We can hear the word "apple" and repeat it or write it down, or see it written and read it aloud or copy it. These four tasks (repetition, reading, dictation and copying) require different computations at early stages but share others at higher, amodal levels. Neuropsychology has described these processing stages in detail from patients with focal lesions, but neuroimaging studies usually target one component in one modality, and computational work usually models a single task with symbolic models rather than modern deep neural networks.</p>
@@ -320,17 +330,43 @@ window.SITE = {
         <p>Run pilots, collect fMRI and intracranial data, and analyze the neural data. Strong Python programming and familiarity with data structures and statistical analyses are required; experience with fMRI is an advantage.</p>`
     },
     {
+      id: "m2-mapformers",
+      kind: "Master's internship",
+      title: "MapFormers and BindFormers: cognitive maps, binding and reinforcement learning in Transformers",
+      summary: "Extend Transformers that learn cognitive maps to agents that act (reinforcement learning) and to variable binding, and test whether separating structure from content gives human-like generalization.",
+      facts: [["Level", "M2"], ["Duration", "6 months"], ["Supervision", "Victor Rambaud and Yair Lakretz"]],
+      apply: "mailto:yair.lakretz@gmail.com?subject=M2%20internship%3A%20MapFormers",
+      figure: { image: "assets/positions/m2-mapformers.jpg",
+        alt: "Left: paths on a grid and in a family tree composed into a single step. Right: F1 against sequence length for MapFormers and baseline models.",
+        caption: "<b>MapFormers Learn Cognitive Maps and Generalize Beyond Their Training.</b> (a) A cognitive map separates where things are from what they are: actions (blue) move the position in the same way in any environment, on a grid or in a family tree, and a path composes into a single step (green). (b) On nested brackets (Dyck-2), one-layer MapFormers trained on sequences of length 32 stay near-perfect at four times that length, where the baseline models degrade. From Rambaud, Mascarenhas and Lakretz (arXiv 2511.19279)." },
+      body: `
+        <h4>Background</h4>
+        <p>Humans and animals generalize far outside their experience because they hold cognitive maps, internal models that separate the structure of a situation from its content. Current AI systems still lack this. <a href="https://arxiv.org/abs/2511.19279">MapFormers</a> are Transformers whose positional code is updated by the input itself, which lets them path-integrate and learn such maps without supervision. They reach near-perfect out-of-distribution generalization on navigation and nested-hierarchy tasks where standard architectures fail, and they scale to natural language.</p>
+        <h4>The project</h4>
+        <p>The internship extends this work in one of two directions, chosen with the candidate.</p>
+        <ul>
+          <li><b>Reinforcement learning.</b> So far the models learn maps from observed sequences. Here the model becomes an agent: it must build its map while acting, and use it to plan and to reach goals in environments it has not seen. You will set up the environments, train MapFormer-based agents, and compare their generalization with standard baselines.</li>
+          <li><b>Binding (BindFormers).</b> The same principle, separating structure from content, applies to variable binding: assigning fillers to roles, as in "who did what to whom". You will test whether such architectures bind roles and fillers they never saw together in training, and study how the attention mechanism shapes the geometry the model learns.</li>
+        </ul>
+        <p>In both directions, you will analyze what the trained models learn, with tools from mechanistic interpretability, and relate it to cognitive maps and binding in the brain. The goal is a publication at the end of the internship.</p>
+        <h4>Requirements</h4>
+        <p>Strong mathematical background (linear algebra; group theory or Lie groups is a plus) and strong programming skills in Python and PyTorch. Experience with reinforcement learning is an advantage for the first direction. Curiosity about cognitive science and neuroscience is welcome; no prior background is required.</p>`
+    },
+    {
       id: "m2-agreement",
       kind: "Master's internship",
       title: "Long-range agreement in language models and in the human brain",
       summary: "Find the mechanisms that carry subject-verb agreement across long distances in neural language models, and test whether the brain shows the same division of labor, with intracranial and fMRI data.",
       facts: [["Level", "M2"], ["Duration", "6 months"]],
       apply: "mailto:yair.lakretz@gmail.com?subject=M2%20internship%3A%20Long-range%20agreement",
+      figure: { image: "assets/positions/m2-agreement.jpg",
+        alt: "Activation-patching effects of each attention head in Gemma for short-range and long-range agreement, and a scatter plot comparing the two.",
+        caption: "<b>Two Separate Circuits Carry Short- and Long-Range Agreement.</b> (a) Effect of patching each attention head (layer by head) of Gemma on the choice of verb number, for three short-range constructions (top) and three long-range ones (bottom). Different heads matter in the two rows. (b) Each point is one head: its effect on long-range against short-range dependencies. Heads fall along one axis or the other, rarely both." },
       body: `
         <h4>The scientific question</h4>
         <p>To produce "The author of the books <i>is</i> here", a speaker must carry the number of the subject across intervening words, some of which carry a different number. How do neural language models and the human brain keep track of such long-range dependencies, and do they do it the same way? In language models, we found two dissociable mechanisms, one for short-range and one for long-range agreement, whose interaction explains both successes and failures on nested constructions.</p>
         <h4>The project</h4>
-        <p>The internship has a model side and a brain side. On the model side, you will use mechanistic interpretability (activation patching, attribution patching, probing) to identify the agreement mechanisms in open language models such as Gemma, across constructions that vary dependency length and the number of intervening nouns, and across languages. On the brain side, you will test the models' predictions against data collected in the team: intracranial recordings from a sentence-repetition task with short- and long-range agreement violations, and an fMRI experiment that varies dependency length while holding lexical content constant.</p>
+        <p>The internship has a model side and a brain side. On the model side, you will use mechanistic interpretability (activation patching, attribution patching, probing) to identify the agreement mechanisms in open language models such as Gemma, across constructions that vary dependency length and the number of intervening nouns, and across languages. Ongoing work also asks how meaning interacts with these mechanisms, with constructions such as "a bunch of kids", where the grammatical head and the noun that carries the meaning disagree in number. On the brain side, you will test the models' predictions against data collected in the team: intracranial recordings from a sentence-repetition task with short- and long-range agreement violations, and an fMRI experiment that varies dependency length while holding lexical content constant.</p>
         <h4>Requirements</h4>
         <p>Strong programming skills in Python and experience with PyTorch. Background in linguistics or psycholinguistics, interpretability, or neural data analysis is an advantage.</p>`
     }

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Master's internship: MapFormers and BindFormers: cognitive maps, binding and reinforcement learning in Transformers | Linguae-NeuroAI</title>
+<meta name="description" content="Extend Transformers that learn cognitive maps to agents that act (reinforcement learning) and to variable binding, and test whether separating structure from content gives human-like generalization.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Linguae-NeuroAI, ENS Paris">
+<meta property="og:title" content="Master's internship: MapFormers and BindFormers: cognitive maps, binding and reinforcement learning in Transformers">
+<meta property="og:description" content="Extend Transformers that learn cognitive maps to agents that act (reinforcement learning) and to variable binding, and test whether separating structure from content gives human-like generalization.">
+<meta property="og:url" content="https://linguae-neuroai.github.io/positions/m2-mapformers.html">
+<meta property="og:image" content="https://linguae-neuroai.github.io/assets/positions/m2-mapformers.jpg">
+<meta property="og:image:width" content="1800">
+<meta property="og:image:height" content="620">
+<meta property="og:image:alt" content="Left: paths on a grid and in a family tree composed into a single step. Right: F1 against sequence length for MapFormers and baseline models.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#6e48b8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../#home" aria-label="Linguae-NeuroAI, home">
+    <svg viewBox="0 0 40 24" width="40" height="24" aria-hidden="true"><circle cx="9" cy="12" r="7" fill="none" stroke="var(--brain)" stroke-width="2.5"/><circle cx="31" cy="12" r="7" fill="none" stroke="var(--model)" stroke-width="2.5"/><path d="M15 8 C19 3,21 3,25 8 M25 16 C21 21,19 21,15 16" fill="none" stroke="var(--ink)" stroke-width="1.6"/></svg>
+    <span>Linguae-NeuroAI</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="../#team">Team</a>
+    <a href="../#positions" class="on">Open positions</a>
+  </nav>
+</header>
+<main class="wrap pos-view">
+  <article class="pos solo">
+    <p class="kind">Master's internship, LSCP, Department of Cognitive Studies, ENS-PSL, Paris</p>
+    <h1>MapFormers and BindFormers: cognitive maps, binding and reinforcement learning in Transformers</h1>
+    <p class="sum">Extend Transformers that learn cognitive maps to agents that act (reinforcement learning) and to variable binding, and test whether separating structure from content gives human-like generalization.</p>
+    <dl><div><dt>Level</dt><dd>M2</dd></div><div><dt>Duration</dt><dd>6 months</dd></div><div><dt>Supervision</dt><dd>Victor Rambaud and Yair Lakretz</dd></div></dl>
+    <figure class="pos-fig"><img src="../assets/positions/m2-mapformers.jpg" width="1800" height="620" alt="Left: paths on a grid and in a family tree composed into a single step. Right: F1 against sequence length for MapFormers and baseline models."><figcaption><b>MapFormers Learn Cognitive Maps and Generalize Beyond Their Training.</b> (a) A cognitive map separates where things are from what they are: actions (blue) move the position in the same way in any environment, on a grid or in a family tree, and a path composes into a single step (green). (b) On nested brackets (Dyck-2), one-layer MapFormers trained on sequences of length 32 stay near-perfect at four times that length, where the baseline models degrade. From Rambaud, Mascarenhas and Lakretz (arXiv 2511.19279).</figcaption></figure>
+    <div class="call">
+        <h4>Background</h4>
+        <p>Humans and animals generalize far outside their experience because they hold cognitive maps, internal models that separate the structure of a situation from its content. Current AI systems still lack this. <a href="https://arxiv.org/abs/2511.19279">MapFormers</a> are Transformers whose positional code is updated by the input itself, which lets them path-integrate and learn such maps without supervision. They reach near-perfect out-of-distribution generalization on navigation and nested-hierarchy tasks where standard architectures fail, and they scale to natural language.</p>
+        <h4>The project</h4>
+        <p>The internship extends this work in one of two directions, chosen with the candidate.</p>
+        <ul>
+          <li><b>Reinforcement learning.</b> So far the models learn maps from observed sequences. Here the model becomes an agent: it must build its map while acting, and use it to plan and to reach goals in environments it has not seen. You will set up the environments, train MapFormer-based agents, and compare their generalization with standard baselines.</li>
+          <li><b>Binding (BindFormers).</b> The same principle, separating structure from content, applies to variable binding: assigning fillers to roles, as in "who did what to whom". You will test whether such architectures bind roles and fillers they never saw together in training, and study how the attention mechanism shapes the geometry the model learns.</li>
+        </ul>
+        <p>In both directions, you will analyze what the trained models learn, with tools from mechanistic interpretability, and relate it to cognitive maps and binding in the brain. The goal is a publication at the end of the internship.</p>
+        <h4>Requirements</h4>
+        <p>Strong mathematical background (linear algebra; group theory or Lie groups is a plus) and strong programming skills in Python and PyTorch. Experience with reinforcement learning is an advantage for the first direction. Curiosity about cognitive science and neuroscience is welcome; no prior background is required.</p>
+    </div>
+    <p class="acts"><a class="btn" href="mailto:yair.lakretz@gmail.com?subject=M2%20internship%3A%20MapFormers">Apply by email</a> <a class="back" href="../#positions">All open positions</a></p>
+  </article>
+</main>
+</body>
+</html>
