@@ -320,6 +320,26 @@ window.SITE = {
         <p>Run pilots, collect fMRI and intracranial data, and analyze the neural data. Strong Python programming and familiarity with data structures and statistical analyses are required; experience with fMRI is an advantage.</p>`
     },
     {
+      id: "m2-mapformers",
+      kind: "Master's internship",
+      title: "MapFormers and BindFormers: cognitive maps, binding and reinforcement learning in Transformers",
+      summary: "Extend Transformers that learn cognitive maps to agents that act (reinforcement learning) and to variable binding, and test whether separating structure from content gives human-like generalization.",
+      facts: [["Level", "M2"], ["Duration", "6 months"], ["Supervision", "Victor Rambaud and Yair Lakretz"]],
+      apply: "mailto:yair.lakretz@gmail.com?subject=M2%20internship%3A%20MapFormers",
+      body: `
+        <h4>Background</h4>
+        <p>Humans and animals generalize far outside their experience because they hold cognitive maps, internal models that separate the structure of a situation from its content. Current AI systems still lack this. <a href="https://arxiv.org/abs/2511.19279">MapFormers</a> are Transformers whose positional code is updated by the input itself, which lets them path-integrate and learn such maps without supervision. They reach near-perfect out-of-distribution generalization on navigation and nested-hierarchy tasks where standard architectures fail, and they scale to natural language.</p>
+        <h4>The project</h4>
+        <p>The internship extends this work in one of two directions, chosen with the candidate.</p>
+        <ul>
+          <li><b>Reinforcement learning.</b> So far the models learn maps from observed sequences. Here the model becomes an agent: it must build its map while acting, and use it to plan and to reach goals in environments it has not seen. You will set up the environments, train MapFormer-based agents, and compare their generalization with standard baselines.</li>
+          <li><b>Binding (BindFormers).</b> The same principle, separating structure from content, applies to variable binding: assigning fillers to roles, as in "who did what to whom". You will test whether such architectures bind roles and fillers they never saw together in training, and study how the attention mechanism shapes the geometry the model learns.</li>
+        </ul>
+        <p>In both directions, you will analyze what the trained models learn, with tools from mechanistic interpretability, and relate it to cognitive maps and binding in the brain. The goal is a publication at the end of the internship.</p>
+        <h4>Requirements</h4>
+        <p>Strong mathematical background (linear algebra; group theory or Lie groups is a plus) and strong programming skills in Python and PyTorch. Experience with reinforcement learning is an advantage for the first direction. Curiosity about cognitive science and neuroscience is welcome; no prior background is required.</p>`
+    },
+    {
       id: "m2-agreement",
       kind: "Master's internship",
       title: "Long-range agreement in language models and in the human brain",
